@@ -4,7 +4,11 @@ import FormErrorBox from '@/components/Form/FormErrorBox';
 import { Button } from '@/components/Input';
 import SlideCheckbox from '@/components/Input/SlideCheckbox';
 import { swalError, swalLoading, swalSuccess } from '@/lib/swal';
-import { osloTimeStringToUtcIso, postFetcher } from '@/lib/utils';
+import {
+  isoToOsloTimestring,
+  osloTimeStringToUtcIso,
+  postFetcher,
+} from '@/lib/utils';
 import { EventType } from '@/types';
 import { EventType as EventTypeOptions } from '@prisma/client';
 import {
@@ -30,7 +34,7 @@ export default function AdminEventsNew() {
     reset,
   } = useForm<EventType>({ defaultValues: { description: '' } });
 
-  const now = new Date().toISOString().slice(0, 16);
+  const now = isoToOsloTimestring(new Date());
   const timeDataInputs = getTimeDataInputs(now);
 
   const onSubmit = useCallback(

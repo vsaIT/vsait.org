@@ -183,14 +183,50 @@ export function isEventDay(
   );
 }
 
+const osloPartsFormatter = new Intl.DateTimeFormat('en-US', {
+  timeZone: 'Europe/Oslo',
+  hourCycle: 'h23',
+  year: 'numeric',
+  month: '2-digit',
+  day: '2-digit',
+  hour: '2-digit',
+  minute: '2-digit',
+  second: '2-digit',
+});
+
+// Returns Oslo's UTC offset (in ms) at the given instant: +1h in winter (CET), +2h in summer (CEST).
+function getOsloOffsetMs(date: Date) {
+  const parts = osloPartsFormatter.formatToParts(date);
+  const get = (type: Intl.DateTimeFormatPartTypes) =>
+    Number(parts.find((p) => p.type === type)?.value);
+  const osloWallClockAsUtc = Date.UTC(
+    get('year'),
+    get('month') - 1,
+    get('day'),
+    get('hour'),
+    get('minute'),
+    get('second')
+  );
+  return osloWallClockAsUtc - Math.floor(date.getTime() / 1000) * 1000;
+}
+
 /**
  * Converts a datetime string from the 'Europe/Oslo' timezone to a UTC ISO string.
+ * Handles daylight saving time, so the offset is +01:00 in winter and +02:00 in summer.
  * @param osloTimeString - A datetime string in the format 'YYYY-MM-DDTHH:MM' representing time in the 'Europe/Oslo' timezone.
  * @returns The corresponding UTC ISO string.
  */
 export function osloTimeStringToUtcIso(osloTimeString: string) {
-  console.log(osloTimeString);
-  const date = new Date(osloTimeString + ':00+02:00'); // Adding seconds and timezone offset for Oslo (CET/CEST)
-  console.log(date.toISOString());
-  return date.toISOString();
+  const [datePart, timePart = '00:00'] = osloTimeString.split('T');
+  const [year, month, day] = datePart.split('-').map(Number);
+  const [hour, minute] = timePart.split(':').map(Number);
+  const wallClockAsUtc = Date.UTC(year, month - 1, day, hour, minute);
+  if (Number.isNaN(wallClockAsUtc)) {
+    throw new RangeError(`Invalid Oslo datetime string: ${osloTimeString}`);
+  }
+
+  // First guess using the offset at the wall-clock time, then re-check with the offset at the resulting instant so dates around DST switches come out right.
+  let utcMs = wallClockAsUtc - getOsloOffsetMs(new Date(wallClockAsUtc));
+  utcMs = wallClockAsUtc - getOsloOffsetMs(new Date(utcMs));
+  return new Date(utcMs).toISOString();
 }

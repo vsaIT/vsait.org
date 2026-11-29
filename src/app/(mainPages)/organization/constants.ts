@@ -43,6 +43,7 @@ export const aboutInfos: AboutUs[] = [
   },
 ];
 
+// Expand timeline limit if needed
 const TIMELINE_FIRST_YEAR = 1996;
 const TIMELINE_LAST_YEAR = 2026;
 const TIMELINE_YEARS_WITHOUT_PHOTO = [2011];
@@ -214,9 +215,9 @@ const timelineCopy: Record<string, Omit<TimelineEntry, 'year'>> = {
   },
 
   '2026': {
-    title: 'Styremedlemmer 2026',
+    title: 'Tết Trung Thu 2026',
     description:
-      'Årets chả giò laging med styremedlemmer i VSAiT.',
+      'Alle medlemmer på Tết Trung Thu feiringen 2026',
   },
 };
 
@@ -269,10 +270,10 @@ export const board: BoardMemberType[] = [
   { name: 'Vernice Dang', role: 'Nestleder' },
   { name: 'Supattra Wongsamal', role: 'Sekretær' },
   { name: 'Leah Anh Thy Nguyen', role: 'Økonomiansvarlig' },
-  { name: 'Thomas Nguyen', role: 'IT-ansvarlig' },
+  { name: 'Filip Pham Tran', role: 'IT-ansvarlig' },
   { name: 'Tran Huyen Huynh Alvarstein', role: 'Matansvarlig' },
   { name: 'Benedicte Bachmann', role: 'SoMe-ansvarlig' },
-  { name: 'Jenny Luong', role: 'Designansvarlig' },
+  { name: 'Benedicte Bachmann', role: 'Designansvarlig' },
   { name: 'Thien Phi Tran', role: 'Styremedlem' },
   { name: 'David Tri Pham', role: 'Styremedlem' },
   { name: 'Ban Masri', role: 'Styremedlem' },

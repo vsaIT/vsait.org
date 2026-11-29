@@ -62,7 +62,9 @@ export default function Page(): JSX.Element {
       <CurvyHeader waveColor='#FDF8F0'>
         <div className='relative z-20 px-6 text-center'>
           <h1 className='text-4xl text-white sm:text-5xl'>Retningslinjer</h1>
-          <p className='mt-3 text-sm text-white/80'>Revidert 17. mars 2026</p>
+          <p className='mt-3 text-sm text-white/80'>
+            Revidert 28. september 2026
+          </p>
         </div>
       </CurvyHeader>
 
@@ -123,7 +125,7 @@ export default function Page(): JSX.Element {
                 </li>
                 <li>
                   Støttemedlemskap i VSAiT er åpent for de som ikke er studenter
-                  og som støtter organisasjonen retningslinjer.
+                  og som støtter organisasjonens retningslinjer.
                 </li>
                 <li>
                   Medlemskap innvilges ved å akseptere retningslinjene og betale
@@ -202,7 +204,7 @@ export default function Page(): JSX.Element {
               <Label>Hovedstyret — Leder</Label>
               <Numbers>
                 <li>Overordnet ansvar for organisasjonen.</li>
-                <li>Håndheve foreningens retningslinjer</li>
+                <li>Håndheve foreningens retningslinjer.</li>
                 <li>Delegere arbeidsoppgaver.</li>
                 <li>
                   Ved forespørsel skrive attester for de øvrige styremedlemmer
@@ -304,8 +306,8 @@ export default function Page(): JSX.Element {
                   kan opprettes et nytt hovedstyre så åpnes det for et
                   hovedstyre med støttemedlemmer der flertallet må være
                   studenter. Da utvides ovennevnte kriterie til: Alle kandidater
-                  må være student i Trondheim eller ha vært vært student i
-                  Trondheim i løpet av de siste tre årene, i tillegg til å være
+                  må være student i Trondheim eller ha vært student i Trondheim
+                  i løpet av de siste tre årene, i tillegg til å være
                   hovedmedlem eller støttemedlem av VSAiT. Ytterligere må
                   styreleder være hovedmedlem.
                 </li>
@@ -315,11 +317,8 @@ export default function Page(): JSX.Element {
                 </li>
                 <li>
                   Styret har ansvar for å utlyse verv og stillingsbeskrivelse
-                  før valg.
-                </li>
-                <li>
-                  Stiller man til valg for verv i hovedstyret skal vedkommende
-                  gi beskjed til styret/valgkomité på forhånd.
+                  før valg. Stiller man til valg for verv i hovedstyret skal
+                  vedkommende gi beskjed til styret/valgkomité på forhånd.
                 </li>
               </Bullets>
             </SubSection>
@@ -402,11 +401,14 @@ export default function Page(): JSX.Element {
             </Numbers>
             <Paragraph>
               Det må da avholdes senest 2 måneder etter at henstillingen er
-              mottatt. Generalforsamlingen er åpen for alle VSAiT-medlemmer.
-              Vedtak fattes med simpelt flertall blant de fremmøtte med
-              stemmerett, unntatt endring av retningslinjer eller logo, som
-              krever kvalifisert 2/3 flertall blant fremmøtte med stemmerett.
-              Alle hovedmedlemmer kan stille til alle verv. Man kan stille sitt
+              mottatt.
+            </Paragraph>
+            <Paragraph>
+              Generalforsamlingen er åpen for alle VSAiT-medlemmer. Vedtak
+              fattes med simpelt flertall blant de fremmøtte med stemmerett,
+              unntatt endring av retningslinjer eller logo, som krever
+              kvalifisert 2/3 flertall blant fremmøtte med stemmerett. Alle
+              hovedmedlemmer kan stille til alle verv. Man kan stille sitt
               kandidatur in absentia.
             </Paragraph>
             <Paragraph>
